@@ -13,8 +13,18 @@ def write_lightmap(room, destination):
     image = Image.new("RGB", (w, h), "white")
     draw = ImageDraw.Draw(image)
     draw.rectangle((0, 0, w, 230), fill="black")
-    for x in range(190, w, 470):
-        draw.polygon([(x, 150), (x+210, 150), (x+420, h), (x+130, h)], fill="black")
+    if room.stem == "FG_C01":
+        # The wet western joint catches the only uninterrupted shaft of light.
+        for polygon in (
+            [(120,180),(380,180),(680,h),(280,h)],
+            [(471,180),(510,180),(794,h),(712,h)],
+            [(1010,175),(1150,175),(1370,h),(1170,h)],
+            [(1660,175),(w,175),(w,h),(1920,h)],
+        ):
+            draw.polygon(polygon, fill="black")
+    else:
+        for x in range(190, w, 470):
+            draw.polygon([(x, 150), (x+210, 150), (x+420, h), (x+130, h)], fill="black")
     draw.point((0, 0), fill="black")
     draw.point((w-1, h-1), fill="black")
     image.save(destination)
